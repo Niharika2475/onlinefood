@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Ordering — Order Tracking</title>
+  <style>
+    :root{
+      --accent:#ff6b35;
+      --bg:#f6f7fb;
+      --card:#fff;
+      --muted:#6b7280;
+      --success:#22c55e;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0; background:linear-gradient(180deg,var(--bg),#eef2f7); min-height:100vh; padding:24px}
+
+    header{display:flex; align-items:center; justify-content:space-between; margin-bottom:24px}
+    .brand{display:flex; gap:10px; align-items:center}
+    .logo{width:48px; height:48px; border-radius:8px; background:linear-gradient(135deg,var(--accent),#ff9a76); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:18px}
+    h1{margin:0; font-size:22px}
+
+    nav a{margin-left:16px; text-decoration:none; font-weight:600; font-size:14px; color:var(--accent)}
+
+    .card{background:var(--card); border-radius:14px; box-shadow:0 6px 16px rgba(16,24,40,0.08); padding:24px; max-width:600px; margin:auto}
+    .stepper{display:flex; justify-content:space-between; margin:30px 0; position:relative}
+    .stepper::before{content:''; position:absolute; top:50%; left:0; right:0; height:4px; background:#e5e7eb; transform:translateY(-50%)}
+    .step{position:relative; z-index:1; text-align:center; flex:1}
+    .circle{width:28px; height:28px; border-radius:50%; background:#e5e7eb; margin:auto; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600; color:white}
+    .active .circle{background:var(--accent)}
+    .completed .circle{background:var(--success)}
+    .label{margin-top:8px; font-size:13px; color:#111827}
+    .inactive .label{color:var(--muted)}
+
+    .details{margin-top:20px; font-size:14px; color:#111827}
+    .details p{margin:6px 0}
+
+    footer{margin-top:30px; text-align:center; font-size:13px; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">OO</div>
+      <h1>Order Tracking</h1>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Menu</a>
+      <a href="#">Cart</a>
+      <a href="#">Profile</a>
+      <a href="#">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2 style="margin-top:0">Order #12345</h2>
+      <p class="muted">Placed on: 10 Sept 2025</p>
+
+      <div class="stepper">
+        <div class="step completed">
+          <div class="circle">✓</div>
+          <div class="label">Order Placed</div>
+        </div>
+        <div class="step completed">
+          <div class="circle">✓</div>
+          <div class="label">Preparing</div>
+        </div>
+        <div class="step active">
+          <div class="circle">3</div>
+          <div class="label">Out for Delivery</div>
+        </div>
+        <div class="step inactive">
+          <div class="circle">4</div>
+          <div class="label">Delivered</div>
+        </div>
+      </div>
+
+      <div class="details">
+        <p><strong>Estimated Delivery:</strong> 30-45 minutes</p>
+        <p><strong>Delivery Address:</strong> 123 Street, City, India</p>
+        <p><strong>Items:</strong> Margherita Pizza (1), Cheese Burger (2)</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Online Ordering App. All rights reserved.
+  </footer>
+</body>
+</html>

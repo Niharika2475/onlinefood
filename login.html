@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Ordering — Login</title>
+  <style>
+    :root{
+      --accent:#ff6b35;
+      --bg:#f6f7fb;
+      --card:#fff;
+      --muted:#6b7280;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0; background:linear-gradient(180deg,var(--bg),#eef2f7); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px}
+
+    .container{width:100%; max-width:420px}
+    .card{background:var(--card); border-radius:14px; box-shadow:0 10px 30px rgba(16,24,40,0.08); padding:28px}
+
+    .brand{display:flex; gap:12px; align-items:center; margin-bottom:18px}
+    .logo{width:56px; height:56px; border-radius:10px; background:linear-gradient(135deg,var(--accent),#ff9a76); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:20px}
+    h1{margin:0; font-size:20px}
+    p.lead{margin:6px 0 18px; color:var(--muted); font-size:14px}
+
+    form .field{margin-bottom:12px}
+    label{display:block; font-size:13px; margin-bottom:6px; color:#111827}
+    input[type="text"], input[type="password"]{width:100%; padding:12px 14px; border-radius:10px; border:1px solid #e6e9ef; font-size:14px; background:#fbfdff}
+    input[type="text"]:focus, input[type="password"]:focus{outline:none; box-shadow:0 0 0 4px rgba(255,107,53,0.06); border-color:var(--accent)}
+
+    .actions{display:flex; align-items:center; justify-content:space-between; margin-top:8px}
+    .btn{background:var(--accent); color:white; border:none; padding:12px 16px; border-radius:10px; font-weight:600; cursor:pointer}
+    .btn.secondary{background:transparent; color:var(--accent); border:1px solid rgba(255,107,53,0.12)}
+
+    .meta{display:flex; gap:12px; align-items:center}
+    .muted{color:var(--muted); font-size:13px}
+
+    .error{color:#b91c1c; font-size:13px; margin-top:8px; display:none}
+
+    .footer{margin-top:16px; text-align:center; font-size:13px; color:var(--muted)}
+    .link{color:var(--accent); text-decoration:none; font-weight:600}
+
+    @media (max-width:420px){ .card{padding:20px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="main" aria-labelledby="login-title">
+      <div class="brand">
+        <div class="logo">OO</div>
+        <div>
+          <h1 id="login-title">Online Ordering</h1>
+          <p class="lead">Sign in to your account to continue ordering</p>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username or email</label>
+          <input id="username" name="username" type="text" placeholder="you@example.com" autocomplete="username" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px">
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)">
+            <input id="remember" name="remember" type="checkbox" /> Remember me
+          </label>
+
+          <a href="#" class="link" id="forgotLink">Forgot?</a>
+        </div>
+
+        <div class="error" id="errorMsg">Please enter both username and password.</div>
+
+        <div class="actions" style="margin-top:18px">
+          <button type="submit" class="btn">Sign in</button>
+          <button type="button" class="btn secondary" id="guestBtn">Continue as Guest</button>
+        </div>
+      </form>
+
+      <div class="footer">
+        <span class="muted">Don't have an account?</span>
+        <a class="link" href="#" id="registerLink"> Create account</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const error = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if(!username || !password){
+        error.style.display = 'block';
+        return;
+      }
+
+      error.style.display = 'none';
+
+      // Example: normally you'd POST to your server endpoint here.
+      // This is a placeholder to show data that would be sent.
+      const payload = { username, password, remember: document.getElementById('remember').checked };
+      console.log('Submit payload:', payload);
+
+      // Simulate successful login
+      alert('Logged in as ' + username + ' (demo)');
+      // window.location.href = '/dashboard';
+    });
+
+    document.getElementById('guestBtn').addEventListener('click', ()=>{
+      alert('Continuing as guest (demo)');
+      // window.location.href = '/menu';
+    });
+  </script>
+</body>
+</html>
+
